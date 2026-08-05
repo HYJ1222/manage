@@ -26,13 +26,15 @@ while True:#在循环里即可执行5，跳出循环
                   print("商品录入完成")
           case "2":
               goods_name = input("请输入要修改的商品名称: ")
+              if goods_name not in shooping_cart:
+                 print("该商品不存在请重新选择")
+                 continue
+
+              
               goods_price = input("请输入商品最新价格: ")
               goods_num = input("请输入商品最新的数量: ")
-              if goods_name not in shooping_cart:
-                  print("该商品不存在请重新选择")
-              else:
-                  shooping_cart[goods_name] = {"price":goods_price, "num":goods_num}
-                  print("商品修改完成")
+              shooping_cart[goods_name] = {"price":goods_price, "num":goods_num}
+              print("商品修改完成")
           case "3":
               goods_name = input("请输入要删除的商品名称: ")
               if goods_name not in shooping_cart:
